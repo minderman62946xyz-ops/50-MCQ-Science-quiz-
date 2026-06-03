@@ -1,0 +1,1517 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KISHAN CLASSES - Science Online Test</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            /* Dark Theme Colors (Default) */
+            --bg-grad-1: #0f172a;
+            --bg-grad-2: #1e1b4b;
+            --bg-grad-3: #312e81;
+            --bg-grad-4: #1e293b;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        [data-theme="light"] {
+            /* Light Theme Colors */
+            --bg-grad-1: #f8fafc;
+            --bg-grad-2: #e2e8f0;
+            --bg-grad-3: #c7d2fe;
+            --bg-grad-4: #e0e7ff;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background: linear-gradient(-45deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Controls */
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Layout */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glass Card Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Loading Screen */
+        #loading-screen .glass-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .loader-logo {
+            font-size: 4rem;
+            color: var(--accent);
+            animation: pulseGlow 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent);
+            transition: width 0.1s linear;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+            50% { transform: scale(1.1); text-shadow: 0 0 30px rgba(99, 102, 241, 1); }
+            100% { transform: scale(1); text-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+        }
+
+        /* Welcome Screen */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .welcome-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, var(--accent), #8b5cf6);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s;
+        }
+
+        .btn:active::after {
+            transform: translate(-50%, -50%) scale(1);
+            transition: 0s;
+        }
+
+        /* Form */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -10px;
+            left: 15px;
+            font-size: 0.8rem;
+            background: var(--bg-grad-2); /* Matches bg visually */
+            padding: 0 10px;
+            color: var(--accent);
+            border-radius: 4px;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            padding-left: 10px;
+        }
+
+        /* Quiz Screen */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin-right: 30px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), #ec4899);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .timer-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring__circle {
+            stroke: var(--success);
+            stroke-dasharray: 213.6;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear, stroke 0.3s;
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--accent);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .option-letter {
+            background: rgba(255, 255, 255, 0.1);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* Results Screen */
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 4px solid var(--accent);
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.26, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 15px;
+            flex-direction: column;
+        }
+        
+        .result-buttons .btn {
+            font-size: 1rem;
+            padding: 12px 25px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Review Screen */
+        .review-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .review-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        .review-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        .review-list::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .review-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--text-muted);
+        }
+
+        .review-item.correct-ans { border-left-color: var(--success); }
+        .review-item.wrong-ans { border-left-color: var(--danger); }
+        .review-item.skipped-ans { border-left-color: var(--warning); }
+
+        .review-q {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .review-a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .review-a span {
+            font-weight: 600;
+        }
+
+        /* Certificate (Hidden for generation) */
+        #certificate-container {
+            position: fixed;
+            top: -10000px;
+            left: 0;
+            width: 1056px; /* 11in at 96dpi */
+            height: 816px; /* 8.5in at 96dpi */
+            background: white;
+            z-index: -1;
+        }
+
+        .cert-inner {
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="816"><rect width="1056" height="816" fill="%23f8fafc"/><path d="M0,0 L200,0 L0,200 Z" fill="%23e2e8f0"/><path d="M1056,816 L856,816 L1056,616 Z" fill="%23e2e8f0"/></svg>');
+            border: 20px solid #d4af37; /* Gold */
+            padding: 60px;
+            box-sizing: border-box;
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            color: #1e293b;
+            position: relative;
+        }
+
+        .cert-header {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cert-sub {
+            font-size: 24px;
+            color: #475569;
+            margin-bottom: 60px;
+        }
+
+        .cert-title {
+            font-size: 64px;
+            font-style: italic;
+            color: #d4af37;
+            margin-bottom: 40px;
+            font-family: 'Georgia', serif;
+        }
+
+        .cert-awarded {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cert-name {
+            font-size: 48px;
+            font-weight: bold;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 10px;
+            margin: 0 auto 40px;
+            width: 70%;
+        }
+
+        .cert-reason {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 60px;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+            margin-top: 50px;
+        }
+
+        .cert-sig-block {
+            text-align: center;
+            width: 250px;
+        }
+
+        .cert-sig-line {
+            border-bottom: 2px solid #1e293b;
+            height: 40px;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-family: 'Brush Script MT', cursive;
+            color: #0f172a;
+        }
+        
+        .cert-sig-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cert-badge {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            border: 5px dashed white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-grid, .stats-grid { grid-template-columns: 1fr; }
+            .glass-card { padding: 25px; }
+            .question-text { font-size: 1.2rem; }
+            .option { padding: 12px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Top Controls -->
+    <div class="top-controls">
+        <button class="control-btn" id="btn-sound" title="Toggle Sound"><i class="fas fa-volume-up"></i></button>
+        <button class="control-btn" id="btn-theme" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <button class="control-btn" id="btn-fullscreen" title="Toggle Fullscreen"><i class="fas fa-expand"></i></button>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- 1. Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="glass-card">
+                <i class="fas fa-atom loader-logo"></i>
+                <h2>KISHAN CLASSES</h2>
+                <p style="color: var(--text-muted)">Science Online Test</p>
+                <div class="loader-bar">
+                    <div class="loader-progress" id="loader-progress"></div>
+                </div>
+                <p id="loader-text" style="margin-top: 15px; font-size: 0.9rem; color: var(--text-muted)">Initializing...</p>
+            </div>
+        </div>
+
+        <!-- 2. Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <div class="glass-card">
+                <div class="welcome-header">
+                    <i class="fas fa-graduation-cap" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px;"></i>
+                    <h1>KISHAN CLASSES</h1>
+                    <p>Class 8 Science Premium Quiz</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-list-ol feature-icon"></i>
+                        <div>
+                            <h4>50 Questions</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted)">Comprehensive Assessment</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-stopwatch feature-icon"></i>
+                        <div>
+                            <h4>1 Min / Question</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted)">Time Management</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-pie feature-icon"></i>
+                        <div>
+                            <h4>Instant Results</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted)">Detailed Analysis</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-award feature-icon"></i>
+                        <div>
+                            <h4>Certificate</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted)">Downloadable PDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="app.showScreen('registration-screen')">
+                    Start Assessment <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Registration Form -->
+        <div id="registration-screen" class="screen">
+            <div class="glass-card">
+                <h2 style="text-align: center; margin-bottom: 30px;">Student Details</h2>
+                
+                <div class="form-group">
+                    <input type="text" id="student-name" class="form-input" placeholder=" " required autocomplete="off">
+                    <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                    <div class="error-msg" id="err-name">Please enter your name</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="student-class" class="form-input" placeholder=" " value="8" readonly>
+                    <label class="form-label"><i class="fas fa-chalkboard"></i> Class</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="student-roll" class="form-input" placeholder=" " required autocomplete="off">
+                    <label class="form-label"><i class="fas fa-id-badge"></i> Roll Number</label>
+                    <div class="error-msg" id="err-roll">Please enter your roll number</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="student-section" class="form-input" placeholder=" " required autocomplete="off" maxlength="1" oninput="this.value = this.value.toUpperCase()">
+                    <label class="form-label"><i class="fas fa-layer-group"></i> Section (e.g., A, B)</label>
+                    <div class="error-msg" id="err-sec">Please enter your section</div>
+                </div>
+
+                <button class="btn" onclick="app.startQuiz()">
+                    Begin Quiz <i class="fas fa-play"></i>
+                </button>
+                <button class="btn btn-outline" style="margin-top: 15px;" onclick="app.showScreen('welcome-screen')">
+                    Back
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="glass-card">
+                <div class="quiz-header">
+                    <div class="progress-container">
+                        <div class="progress-text">Question <span id="q-current">1</span> of <span id="q-total">50</span></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="timer-container">
+                        <svg class="progress-ring" width="80" height="80">
+                            <circle class="progress-ring__circle" id="timer-circle" stroke="white" stroke-width="6" fill="transparent" r="34" cx="40" cy="40"/>
+                        </svg>
+                        <div class="timer-text" id="timer-text">60</div>
+                    </div>
+                </div>
+
+                <div class="question-text" id="question-text">Loading question...</div>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <button class="btn" id="btn-next" onclick="app.nextQuestion()" style="display: none;">
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5. Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="glass-card">
+                <div class="result-header">
+                    <div class="badge-container" id="result-badge">🥇</div>
+                    <h2 id="result-title">Excellent!</h2>
+                    <p style="color: var(--text-muted); margin-top: 5px;">Student: <span id="res-student-name" style="font-weight:bold; color: var(--text-main)"></span> (Sec <span id="res-student-sec"></span>, Roll <span id="res-student-roll"></span>)</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="res-score">0/50</div>
+                        <div class="stat-label">Total Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="res-percent">0%</div>
+                        <div class="stat-label">Percentage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="res-correct" style="color: var(--success)">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="res-wrong" style="color: var(--danger)">0</div>
+                        <div class="stat-label">Wrong / Skipped</div>
+                    </div>
+                </div>
+
+                <div class="result-buttons">
+                    <button class="btn" onclick="app.downloadCertificate()" id="btn-cert">
+                        <i class="fas fa-file-pdf"></i> Download Certificate
+                    </button>
+                    <button class="btn btn-outline" onclick="app.showScreen('review-screen')">
+                        <i class="fas fa-search"></i> Review Answers
+                    </button>
+                    <button class="btn btn-outline" onclick="app.restartApp()">
+                        <i class="fas fa-redo"></i> Restart Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="glass-card">
+                <h2 style="margin-bottom: 20px; text-align: center;">Answer Review</h2>
+                <div class="review-list" id="review-list">
+                    <!-- Injected via JS -->
+                </div>
+                <button class="btn" style="margin-top: 20px;" onclick="app.showScreen('result-screen')">
+                    Back to Results
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hidden Certificate Template -->
+    <div id="certificate-container">
+        <div class="cert-inner" id="cert-inner">
+            <div class="cert-header">KISHAN CLASSES</div>
+            <div class="cert-sub">Chitragupt Nagar, Club Road, Aurangabad, Bihar</div>
+            <div class="cert-title">Certificate of Achievement</div>
+            <div class="cert-awarded">This certificate is proudly awarded to</div>
+            <div class="cert-name" id="cert-out-name">Student Name</div>
+            <div class="cert-reason">
+                For successfully completing the Class 8 Science Quiz with an outstanding score of <strong id="cert-out-score">0%</strong>.<br>
+                Demonstrating excellent knowledge in Microorganisms, Coal & Petroleum, and Combustion & Flame.
+            </div>
+            <div class="cert-footer">
+                <div class="cert-sig-block">
+                    <div class="cert-sig-line" id="cert-out-date">Date</div>
+                    <div class="cert-sig-text">Date of Issue</div>
+                </div>
+                <div class="cert-sig-block">
+                    <div class="cert-sig-line">Kishan Sir</div>
+                    <div class="cert-sig-text">Course Director</div>
+                </div>
+            </div>
+            <div class="cert-badge"><i class="fas fa-award"></i></div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // --- 50 Questions Data (20 PDF + 30 Book Chapters) ---
+        const quizData = [
+            // Extracted/Adapted from PDF and Book Chapters
+            { q: "Which of the following microorganisms is a fungus?", options: ["Amoeba", "Lactobacillus", "Penicillium", "Spirogyra"], correct: 2 },
+            { q: "The process of conversion of sugar into alcohol by yeast is called:", options: ["Nitrogen fixation", "Pasteurization", "Fermentation", "Infection"], correct: 2 },
+            { q: "Which medicine is an antibiotic?", options: ["Aspirin", "Streptomycin", "Paracetamol", "Alcohol"], correct: 1 },
+            { q: "Malaria-causing protozoan is carried by:", options: ["Female Anopheles mosquito", "Cockroach", "Housefly", "Butterfly"], correct: 0 },
+            { q: "Which of the following is a non-communicable disease?", options: ["Cholera", "Common Cold", "Diabetes", "Tuberculosis"], correct: 2 },
+            { q: "Fossil fuels are formed from the remains of:", options: ["Non-living materials", "Dead organisms", "Rocks only", "Extinct volcanoes"], correct: 1 },
+            { q: "The major component of Natural Gas is:", options: ["Methane", "Butane", "Propane", "Ethane"], correct: 0 },
+            { q: "Which of these is a black, thick liquid with an unpleasant smell?", options: ["Coke", "Coal Tar", "Coal Gas", "Petroleum Gas"], correct: 1 },
+            { q: "Petroleum is also popularly known as:", options: ["White gold", "Black gold", "Liquid silver", "Brown coal"], correct: 1 },
+            { q: "The purest crystalline form of carbon among the following is:", options: ["Coke", "Coal Tar", "Charcoal", "Petroleum"], correct: 0 },
+            { q: "The substance that undergoes combustion is called:", options: ["Incombustible", "Combustible", "Flame producer", "Oxide"], correct: 1 },
+            { q: "Which gas is essential for the process of combustion?", options: ["Nitrogen", "Carbon Dioxide", "Oxygen", "Hydrogen"], correct: 2 },
+            { q: "The lowest temperature at which a substance catches fire is called its:", options: ["Boiling point", "Melting point", "Ignition temperature", "Critical temperature"], correct: 2 },
+            { q: "Which of the following is an example of spontaneous combustion?", options: ["Burning of LPG", "Rusting of iron", "Forest fires", "Explosion of crackers"], correct: 2 },
+            { q: "The middle zone of a candle flame is yellow because it undergoes:", options: ["Complete combustion", "Partial combustion", "No combustion", "Sudden explosion"], correct: 1 },
+            { q: "Which of the following has the highest calorific value?", options: ["Cow dung cake", "Coal", "Petrol", "Hydrogen"], correct: 3 },
+            { q: "Which of these is used as a preservative to prevent microbial growth?", options: ["Sodium benzoate", "Water", "Oxygen", "Glucose"], correct: 0 },
+            { q: "Which zone of a flame is the hottest part?", options: ["Inner dark zone", "Middle luminous zone", "Outer non-luminous zone", "The base of the flame"], correct: 2 },
+            { q: "Petroleum is separated into useful fractions by the process of:", options: ["Simple distillation", "Fractional distillation", "Filtration", "Sedimentation"], correct: 1 },
+            { q: "Bacteriophages are a type of:", options: ["Bacteria", "Algae", "Virus", "Protozoa"], correct: 2 },
+            
+            // Additional 30 from Book Chapters (Microorganisms, Coal/Petroleum, Combustion/Flame)
+            { q: "Who discovered the vaccine for smallpox?", options: ["Louis Pasteur", "Alexander Fleming", "Edward Jenner", "Robert Koch"], correct: 2 },
+            { q: "Lactobacillus bacterium promotes the formation of:", options: ["Bread", "Alcohol", "Curd", "Vinegar"], correct: 2 },
+            { q: "Nitrogen-fixing bacteria, Rhizobium, are found in the root nodules of:", options: ["Leguminous plants", "Cereals", "Mosses", "Ferns"], correct: 0 },
+            { q: "Dengue virus is carried by:", options: ["Female Anopheles", "Female Aedes", "Housefly", "Tick"], correct: 1 },
+            { q: "The process of heating milk to about 70°C for 15-30 seconds to kill microbes is called:", options: ["Fermentation", "Nitrogen Fixation", "Pasteurization", "Distillation"], correct: 2 },
+            { q: "Disease-causing microorganisms are known as:", options: ["Antibodies", "Pathogens", "Antigens", "Vectors"], correct: 1 },
+            { q: "Which microorganism is used extensively in the baking industry for making bread?", options: ["Bacteria", "Yeast", "Algae", "Protozoa"], correct: 1 },
+            { q: "Citrus canker is a plant disease caused by:", options: ["Virus", "Fungi", "Bacteria", "Insects"], correct: 2 },
+            { q: "Salt and edible oils are common chemicals used to check microbial growth. They are called:", options: ["Antibiotics", "Preservatives", "Pathogens", "Vaccines"], correct: 1 },
+            { q: "Polio and Chickenpox are caused by:", options: ["Bacteria", "Fungi", "Protozoa", "Viruses"], correct: 3 },
+            
+            { q: "Which of the following is an inexhaustible natural resource?", options: ["Forests", "Sunlight", "Coal", "Petroleum"], correct: 1 },
+            { q: "The slow process of conversion of dead vegetation into coal is called:", options: ["Carbonisation", "Fermentation", "Distillation", "Refining"], correct: 0 },
+            { q: "Which gas was primarily used for street lighting in London around 1810?", options: ["Natural Gas", "Petroleum Gas", "Coal Gas", "CNG"], correct: 2 },
+            { q: "Which fraction of petroleum is used for surfacing roads?", options: ["Paraffin wax", "Bitumen", "Lubricating oil", "Petrol"], correct: 1 },
+            { q: "CNG stands for:", options: ["Combined Natural Gas", "Compressed Natural Gas", "Clean Natural Gas", "Carbon Natural Gas"], correct: 1 },
+            { q: "Where was the world's first oil well drilled?", options: ["Assam, India", "Pennsylvania, USA", "London, UK", "Dubai, UAE"], correct: 1 },
+            { q: "PCRA advises driving at a constant and moderate speed to save:", options: ["Water", "Electricity", "Petrol/Diesel", "Coal"], correct: 2 },
+            { q: "Petrochemicals are derived from:", options: ["Coal only", "Wood and Coal", "Petroleum and Natural Gas", "Solar energy"], correct: 2 },
+            { q: "Naphthalene balls, used to repel moths, are obtained from:", options: ["Petroleum", "Coal Tar", "Coke", "Natural Gas"], correct: 1 },
+            { q: "Which of the following is considered a cleaner fuel?", options: ["Coal", "Diesel", "Petrol", "CNG"], correct: 3 },
+            
+            { q: "A chemical process in which a substance reacts with oxygen to give off heat is called:", options: ["Reduction", "Combustion", "Evaporation", "Condensation"], correct: 1 },
+            { q: "Which of these is NOT an essential requirement for producing fire?", options: ["Fuel", "Air (Oxygen)", "Heat", "Nitrogen"], correct: 3 },
+            { q: "Water is NOT suitable for controlling fires involving:", options: ["Wood", "Paper", "Electrical equipment", "Dry leaves"], correct: 2 },
+            { q: "Which gas is the best extinguisher for fires involving inflammable materials like petrol?", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], correct: 2 },
+            { q: "The head of a modern safety match contains antimony trisulphide and:", options: ["White phosphorus", "Red phosphorus", "Potassium chlorate", "Sodium bicarbonate"], correct: 2 },
+            { q: "Bursting of firecrackers is an example of:", options: ["Spontaneous combustion", "Rapid combustion", "Explosion", "Slow combustion"], correct: 2 },
+            { q: "The innermost zone of a candle flame consists of:", options: ["Unburnt wax vapours", "Completely burnt carbon", "Partially burnt carbon", "Water vapour only"], correct: 0 },
+            { q: "Calorific value is expressed in a unit called:", options: ["kJ/kg", "kg/kJ", "Joules/sec", "Watts/kg"], correct: 0 },
+            { q: "Increased percentage of carbon dioxide in the air has been linked to:", options: ["Acid rain", "Global warming", "Ozone depletion", "Soil erosion"], correct: 1 },
+            { q: "Oxides of sulphur and nitrogen dissolve in rain water and form acids. Such rain is called:", options: ["Basic rain", "Neutral rain", "Acid rain", "Toxic rain"], correct: 2 }
+        ];
+
+        // --- Application State ---
+        const app = {
+            student: { name: "", class: "8", roll: "", section: "" },
+            quiz: {
+                currentQIndex: 0,
+                score: 0,
+                answers: [], // stores { qIndex, selectedOpt, isCorrect, timeTaken }
+                timer: null,
+                timeLeft: 60,
+                isAnswered: false
+            },
+            settings: {
+                soundEnabled: true,
+                theme: 'dark'
+            },
+            audioCtx: null,
+
+            // Core Navigation
+            init() {
+                this.setupParticles();
+                this.loadSettings();
+                this.bindEvents();
+                
+                // Simulate loading
+                let progress = 0;
+                const loadInterval = setInterval(() => {
+                    progress += 5;
+                    document.getElementById('loader-progress').style.width = `${progress}%`;
+                    if(progress >= 100) {
+                        clearInterval(loadInterval);
+                        setTimeout(() => this.showScreen('welcome-screen'), 500);
+                    }
+                }, 50);
+            },
+
+            showScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById(screenId).classList.add('active');
+                if(screenId === 'welcome-screen') this.playSound('complete');
+            },
+
+            // Settings & Storage
+            loadSettings() {
+                const savedTheme = localStorage.getItem('kquiz_theme');
+                if (savedTheme) {
+                    this.settings.theme = savedTheme;
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+                const savedSound = localStorage.getItem('kquiz_sound');
+                if (savedSound !== null) {
+                    this.settings.soundEnabled = savedSound === 'true';
+                    this.updateSoundIcon();
+                }
+            },
+            
+            toggleTheme() {
+                this.settings.theme = this.settings.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', this.settings.theme);
+                localStorage.setItem('kquiz_theme', this.settings.theme);
+                this.playSound('click');
+            },
+
+            toggleSound() {
+                this.settings.soundEnabled = !this.settings.soundEnabled;
+                localStorage.setItem('kquiz_sound', this.settings.soundEnabled);
+                this.updateSoundIcon();
+                if(this.settings.soundEnabled) this.playSound('click');
+            },
+
+            updateSoundIcon() {
+                const icon = document.querySelector('#btn-sound i');
+                icon.className = this.settings.soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            },
+
+            toggleFullscreen() {
+                this.playSound('click');
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log("Fullscreen error:", err);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            },
+
+            bindEvents() {
+                document.getElementById('btn-theme').addEventListener('click', () => this.toggleTheme());
+                document.getElementById('btn-sound').addEventListener('click', () => this.toggleSound());
+                document.getElementById('btn-fullscreen').addEventListener('click', () => this.toggleFullscreen());
+            },
+
+            // Audio Synthesis (Web Audio API)
+            initAudio() {
+                if (!this.audioCtx) {
+                    this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume();
+                }
+            },
+
+            playSound(type) {
+                if (!this.settings.soundEnabled) return;
+                this.initAudio();
+                const ctx = this.audioCtx;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                const now = ctx.currentTime;
+                
+                switch(type) {
+                    case 'click':
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(600, now);
+                        osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                        gain.gain.setValueAtTime(0.3, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                        osc.start(now);
+                        osc.stop(now + 0.1);
+                        break;
+                    case 'correct':
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(600, now);
+                        osc.frequency.setValueAtTime(800, now + 0.1);
+                        osc.frequency.setValueAtTime(1200, now + 0.2);
+                        gain.gain.setValueAtTime(0.5, now);
+                        gain.gain.linearRampToValueAtTime(0, now + 0.5);
+                        osc.start(now);
+                        osc.stop(now + 0.5);
+                        break;
+                    case 'wrong':
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(200, now);
+                        osc.frequency.linearRampToValueAtTime(150, now + 0.3);
+                        gain.gain.setValueAtTime(0.5, now);
+                        gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                        break;
+                    case 'timeup':
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(400, now);
+                        osc.frequency.linearRampToValueAtTime(100, now + 0.5);
+                        gain.gain.setValueAtTime(0.4, now);
+                        gain.gain.linearRampToValueAtTime(0, now + 0.5);
+                        osc.start(now);
+                        osc.stop(now + 0.5);
+                        break;
+                    case 'complete':
+                        // Triumphant simple chord
+                        [440, 554, 659].forEach(freq => {
+                            const o = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            o.type = 'sine';
+                            o.frequency.value = freq;
+                            o.connect(g);
+                            g.connect(ctx.destination);
+                            g.gain.setValueAtTime(0.2, now);
+                            g.gain.linearRampToValueAtTime(0, now + 1.5);
+                            o.start(now);
+                            o.stop(now + 1.5);
+                        });
+                        break;
+                }
+            },
+
+            // Quiz Logic
+            startQuiz() {
+                // Validation
+                const n = document.getElementById('student-name').value.trim();
+                const r = document.getElementById('student-roll').value.trim();
+                const s = document.getElementById('student-section').value.trim();
+                
+                document.getElementById('err-name').style.display = n ? 'none' : 'block';
+                document.getElementById('err-roll').style.display = r ? 'none' : 'block';
+                document.getElementById('err-sec').style.display = s ? 'none' : 'block';
+
+                if(!n || !r || !s) {
+                    this.playSound('wrong');
+                    return;
+                }
+
+                this.student = { name: n, class: "8", roll: r, section: s };
+                
+                // Reset Quiz
+                this.quiz.currentQIndex = 0;
+                this.quiz.score = 0;
+                this.quiz.answers = [];
+                
+                this.playSound('click');
+                this.showScreen('quiz-screen');
+                this.loadQuestion();
+            },
+
+            loadQuestion() {
+                const qData = quizData[this.quiz.currentQIndex];
+                this.quiz.isAnswered = false;
+                
+                // Update UI Headers
+                document.getElementById('q-current').textContent = this.quiz.currentQIndex + 1;
+                document.getElementById('q-total').textContent = quizData.length;
+                document.getElementById('progress-fill').style.width = `${((this.quiz.currentQIndex) / quizData.length) * 100}%`;
+                
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('question-text').textContent = qData.q;
+                
+                // Render Options
+                const optsCont = document.getElementById('options-container');
+                optsCont.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                
+                qData.options.forEach((opt, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'option';
+                    div.innerHTML = `<div class="option-letter">${letters[idx]}</div><div>${opt}</div>`;
+                    div.onclick = () => this.selectAnswer(idx, div);
+                    optsCont.appendChild(div);
+                });
+
+                // Start Timer
+                this.startTimer();
+            },
+
+            startTimer() {
+                clearInterval(this.quiz.timer);
+                this.quiz.timeLeft = 60;
+                const circle = document.getElementById('timer-circle');
+                const text = document.getElementById('timer-text');
+                const circumference = 213.6; // 2 * pi * r (34)
+                
+                circle.style.stroke = 'var(--success)';
+                
+                this.quiz.timer = setInterval(() => {
+                    this.quiz.timeLeft--;
+                    text.textContent = this.quiz.timeLeft;
+                    
+                    const offset = circumference - (this.quiz.timeLeft / 60) * circumference;
+                    circle.style.strokeDashoffset = offset;
+
+                    if(this.quiz.timeLeft <= 30 && this.quiz.timeLeft > 10) {
+                        circle.style.stroke = 'var(--warning)';
+                    } else if(this.quiz.timeLeft <= 10) {
+                        circle.style.stroke = 'var(--danger)';
+                    }
+
+                    if(this.quiz.timeLeft <= 0) {
+                        clearInterval(this.quiz.timer);
+                        this.timeUp();
+                    }
+                }, 1000);
+            },
+
+            selectAnswer(idx, element) {
+                if(this.quiz.isAnswered) return;
+                this.quiz.isAnswered = true;
+                clearInterval(this.quiz.timer);
+
+                const qData = quizData[this.quiz.currentQIndex];
+                const isCorrect = (idx === qData.correct);
+                
+                // Record answer
+                this.quiz.answers.push({
+                    qIndex: this.quiz.currentQIndex,
+                    selected: idx,
+                    correct: qData.correct
+                });
+
+                // Visuals
+                const options = document.querySelectorAll('.option');
+                options.forEach(opt => opt.classList.add('disabled'));
+                
+                if(isCorrect) {
+                    this.quiz.score++;
+                    element.classList.add('correct');
+                    this.playSound('correct');
+                    this.createMiniConfetti(element);
+                } else {
+                    element.classList.add('wrong');
+                    options[qData.correct].classList.add('correct');
+                    this.playSound('wrong');
+                }
+
+                document.getElementById('btn-next').style.display = 'inline-flex';
+            },
+
+            timeUp() {
+                if(this.quiz.isAnswered) return;
+                this.quiz.isAnswered = true;
+                
+                const qData = quizData[this.quiz.currentQIndex];
+                this.quiz.answers.push({
+                    qIndex: this.quiz.currentQIndex,
+                    selected: -1, // -1 means skipped/time up
+                    correct: qData.correct
+                });
+
+                const options = document.querySelectorAll('.option');
+                options.forEach(opt => opt.classList.add('disabled'));
+                options[qData.correct].classList.add('correct');
+                
+                this.playSound('timeup');
+                document.getElementById('btn-next').style.display = 'inline-flex';
+            },
+
+            nextQuestion() {
+                this.playSound('click');
+                this.quiz.currentQIndex++;
+                if(this.quiz.currentQIndex < quizData.length) {
+                    this.loadQuestion();
+                } else {
+                    this.finishQuiz();
+                }
+            },
+
+            // Finish & Results
+            finishQuiz() {
+                clearInterval(this.quiz.timer);
+                this.playSound('complete');
+                this.showScreen('result-screen');
+                
+                const total = quizData.length;
+                const score = this.quiz.score;
+                const percent = Math.round((score / total) * 100);
+                
+                // Populate Result Screen
+                document.getElementById('res-student-name').textContent = this.student.name;
+                document.getElementById('res-student-sec').textContent = this.student.section;
+                document.getElementById('res-student-roll').textContent = this.student.roll;
+                
+                document.getElementById('res-score').textContent = `${score}/${total}`;
+                document.getElementById('res-percent').textContent = `${percent}%`;
+                document.getElementById('res-correct').textContent = score;
+                document.getElementById('res-wrong').textContent = total - score;
+
+                // Badges
+                let badge = '📚';
+                let title = 'Needs Improvement';
+                let color = 'var(--danger)';
+                
+                if(percent >= 90) { badge = '🥇'; title = 'Excellent!'; color = 'var(--success)'; }
+                else if(percent >= 75) { badge = '🥈'; title = 'Very Good!'; color = 'var(--accent)'; }
+                else if(percent >= 50) { badge = '🥉'; title = 'Good Effort'; color = 'var(--warning)'; }
+                
+                const badgeEl = document.getElementById('result-badge');
+                badgeEl.textContent = badge;
+                badgeEl.style.borderColor = color;
+                document.getElementById('result-title').textContent = title;
+                document.getElementById('result-title').style.color = color;
+
+                // Populate Review Screen
+                this.generateReview();
+
+                // Fire Confetti if good score
+                if(percent >= 75) {
+                    setTimeout(() => this.fireConfetti(), 500);
+                }
+            },
+
+            generateReview() {
+                const list = document.getElementById('review-list');
+                list.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+
+                this.quiz.answers.forEach((ans, i) => {
+                    const qData = quizData[ans.qIndex];
+                    const div = document.createElement('div');
+                    
+                    let statusClass = 'skipped-ans';
+                    let userAnsText = 'Skipped (Time Up)';
+                    let icon = '<i class="fas fa-minus-circle" style="color:var(--warning)"></i>';
+                    
+                    if(ans.selected !== -1) {
+                        userAnsText = qData.options[ans.selected];
+                        if(ans.selected === ans.correct) {
+                            statusClass = 'correct-ans';
+                            icon = '<i class="fas fa-check-circle" style="color:var(--success)"></i>';
+                        } else {
+                            statusClass = 'wrong-ans';
+                            icon = '<i class="fas fa-times-circle" style="color:var(--danger)"></i>';
+                        }
+                    }
+
+                    div.className = `review-item ${statusClass}`;
+                    div.innerHTML = `
+                        <div class="review-q">${i+1}. ${qData.q}</div>
+                        <div class="review-a">
+                            <p>Your Answer: <span>${icon} ${userAnsText}</span></p>
+                            ${ans.selected !== ans.correct ? `<p>Correct: <span style="color:var(--success)">${qData.options[ans.correct]}</span></p>` : ''}
+                        </div>
+                    `;
+                    list.appendChild(div);
+                });
+            },
+
+            restartApp() {
+                this.playSound('click');
+                this.showScreen('welcome-screen');
+                document.getElementById('student-name').value = '';
+                document.getElementById('student-roll').value = '';
+                document.getElementById('student-section').value = '';
+            },
+
+            // PDF Generation
+            async downloadCertificate() {
+                this.playSound('click');
+                const btn = document.getElementById('btn-cert');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+                btn.disabled = true;
+
+                // Prepare cert DOM
+                document.getElementById('cert-out-name').textContent = this.student.name;
+                document.getElementById('cert-out-score').textContent = `${Math.round((this.quiz.score / quizData.length) * 100)}%`;
+                const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('cert-out-date').textContent = date;
+
+                try {
+                    const certEl = document.getElementById('cert-inner');
+                    const canvas = await html2canvas(certEl, { scale: 2, useCORS: true });
+                    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                    
+                    const pdf = new window.jspdf.jsPDF({
+                        orientation: 'landscape',
+                        unit: 'px',
+                        format: [1056, 816] // Match css dimensions
+                    });
+                    
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 1056, 816);
+                    pdf.save(`Kishan_Classes_Certificate_${this.student.name.replace(/\s+/g, '_')}.pdf`);
+                } catch (error) {
+                    console.error("PDF generation failed", error);
+                    alert("Error generating certificate. Please try again.");
+                }
+
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            },
+
+            // Effects
+            setupParticles() {
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                        "color": { "value": "#ffffff" },
+                        "shape": { "type": "circle" },
+                        "opacity": { "value": 0.3, "random": true },
+                        "size": { "value": 3, "random": true },
+                        "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.2, "width": 1 },
+                        "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "out_mode": "out" }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": { "onhover": { "enable": true, "mode": "bubble" }, "onclick": { "enable": true, "mode": "push" } },
+                        "modes": { "bubble": { "distance": 200, "size": 6, "duration": 2, "opacity": 0.8 }, "push": { "particles_nb": 4 } }
+                    },
+                    "retina_detect": true
+                });
+            },
+
+            fireConfetti() {
+                var duration = 3000;
+                var end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#6366f1', '#10b981', '#f59e0b', '#ec4899']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#6366f1', '#10b981', '#f59e0b', '#ec4899']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            },
+
+            createMiniConfetti(element) {
+                const rect = element.getBoundingClientRect();
+                const x = (rect.left + rect.width / 2) / window.innerWidth;
+                const y = (rect.top + rect.height / 2) / window.innerHeight;
+                
+                confetti({
+                    particleCount: 30,
+                    spread: 60,
+                    origin: { x, y },
+                    colors: ['#10b981', '#ffffff'],
+                    disableForReducedMotion: true,
+                    zIndex: 1000
+                });
+            }
+        };
+
+        // Initialize App on DOM Load
+        window.addEventListener('DOMContentLoaded', () => app.init());
+
+    </script>
+</body>
+</html>
+
+```
